@@ -1,5 +1,5 @@
 {
-  "input": "/home/biazzin/git/AIedes/experiments/counter/results/reports/vectornet_predictions.csv",
+  "input": "experiments/counter/results/reports/vectornet_predictions.csv",
   "observations": 280,
   "traps": 40,
   "metrics": {

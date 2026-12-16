@@ -1,10 +1,9 @@
-"""Render the final autoregressive European projection for the manuscript.
+"""Unmasked Europe map of the autoregressive Counter, June-September 2020 (not in the paper).
 
-The script reproduces the four-panel June--September layout from the original
-map notebook.  It consumes already-computed predictions; it never trains a
-model or performs a projection.  The geographic mask follows the notebook's
-Natural Earth land mask and lake exclusions and additionally masks the Sea of
-Azov, avoiding marine grid cells at the resolution of the climate raster.
+The paper shows the masked version (make_masked_map.py, which reuses the helpers
+here). This script only reads the saved projection; it never trains or projects.
+Land: Natural Earth land, without Lakes Ladoga and Onega and the Sea of Azov.
+It also writes a wide June-August poster version.
 """
 from __future__ import annotations
 
@@ -24,8 +23,9 @@ DEFAULT_INPUT = (
     / "europe_projection_autoregressive_64_32"
     / "predictions_2020_autoregressive_all_folds_daily.nc"
 )
-DEFAULT_DESTINATION = ROOT / "paper" / "img"
+DEFAULT_DESTINATION = ROOT / "experiments/counter/results/europe_projection_autoregressive_64_32"
 MONTHS = (6, 7, 8, 9)
+POSTER_MONTHS = (6, 7, 8)
 
 # Approximate shoreline polygon of the Sea of Azov, used only to ensure this
 # water body is blank in the raster display. Coordinates are longitude, latitude.
@@ -67,7 +67,7 @@ def sea_of_azov_mask(dataset: xr.Dataset) -> xr.DataArray:
 
 
 def mask_water(dataset: xr.Dataset) -> xr.Dataset:
-    """Apply the original land/lake mask plus an explicit Sea of Azov mask."""
+    """Natural Earth land mask, two large northern lakes and the Sea of Azov removed."""
     import regionmask
 
     land = regionmask.defined_regions.natural_earth_v5_0_0.land_50
@@ -77,8 +77,7 @@ def mask_water(dataset: xr.Dataset) -> xr.Dataset:
         dims=("latitude", "longitude"),
         coords={"latitude": dataset.latitude, "longitude": dataset.longitude},
     )
-    # The two large northern lakes were explicitly excluded in the original
-    # notebook because their outlines are coarse at this grid resolution.
+    # Lakes Ladoga and Onega: their Natural Earth outlines are coarse at this grid resolution.
     lakes = (
         ((dataset.latitude >= 59.8) & (dataset.latitude <= 61.8)
          & (dataset.longitude >= 30.5) & (dataset.longitude <= 33.2))
@@ -89,7 +88,7 @@ def mask_water(dataset: xr.Dataset) -> xr.Dataset:
 
 
 def transparent_colormap(plt, colors, name: str = "flare", n: int = 256):
-    """Match the original transparent flare map palette."""
+    """Transparent seaborn "flare" palette."""
     base = plt.get_cmap(name, n)
     rgba = base(np.linspace(0, 1, n))
     rgba[:, -1] = np.linspace(0, 1, n)
@@ -105,8 +104,9 @@ def make_autoregressive_map(input_path: Path = DEFAULT_INPUT,
     import matplotlib.cm as cm
     import matplotlib.colors as colors
     import matplotlib.pyplot as plt
+    import matplotlib.ticker as ticker
     from matplotlib.colors import Normalize, SymLogNorm
-    import seaborn  # noqa: F401  # registers the legacy ``flare`` palette
+    import seaborn  # noqa: F401  # registers the ``flare`` palette
     import cartopy.crs as ccrs
     import cartopy.feature as cfeature
 
@@ -177,6 +177,65 @@ def make_autoregressive_map(input_path: Path = DEFAULT_INPUT,
     figure.savefig(destination / "weekly_rates_map.png", dpi=300, bbox_inches="tight")
     figure.savefig(destination / "weekly_rates_map.pdf", bbox_inches="tight")
     plt.close(figure)
+
+    # Wide poster version: same style, June-August in one row. The poster keeps a white
+    # surface and strengthens geographic outlines for viewing at a distance.
+    poster = selected.where(selected.time.dt.month.isin(POSTER_MONTHS), drop=True)
+    if poster.sizes.get("time") != len(POSTER_MONTHS):
+        raise ValueError("Expected exactly the June--August poster panels")
+
+    background = "white"
+    boundary = "#b5b5b5"
+    poster_figure = plt.figure(figsize=(15.5, 5.1), facecolor=background)
+    poster_axes = [
+        poster_figure.add_subplot(1, 3, index + 1, projection=projection)
+        for index in range(3)
+    ]
+    poster_figure.subplots_adjust(
+        left=.025, right=.91, top=.92, bottom=.06, wspace=.04,
+    )
+
+    for axis, timestamp, values in zip(
+        poster_axes, poster.time.to_numpy(), poster.weekly_rate.to_numpy(),
+    ):
+        axis.set_extent(extent, crs=ccrs.PlateCarree())
+        axis.set_facecolor(background)
+        axis.coastlines("50m", linewidth=.45, color=boundary, zorder=2)
+        axis.add_feature(
+            cfeature.BORDERS, linewidth=.4, edgecolor=boundary, zorder=2,
+        )
+        axis.pcolormesh(
+            lon_edges, lat_edges, values, shading="auto", cmap=cmap,
+            norm=norm, transform=ccrs.PlateCarree(), zorder=1,
+            rasterized=True,
+        )
+        axis.set_title(
+            pd.Timestamp(timestamp).strftime("%B"), fontsize=14, pad=8,
+        )
+        for spine in axis.spines.values():
+            spine.set_edgecolor("#b0b0b0")
+            spine.set_linewidth(.4)
+
+    poster_colorbar = poster_figure.colorbar(
+        cm.ScalarMappable(norm=Normalize(vmin=0, vmax=vmax), cmap=cmap),
+        ax=poster_axes, orientation="vertical", fraction=.022, pad=.025,
+        shrink=.76,
+    )
+    poster_colorbar.set_label("Weekly Egg-laying Rate", fontsize=11)
+    poster_colorbar.locator = ticker.MultipleLocator(25)
+    poster_colorbar.formatter = ticker.FormatStrFormatter("%d")
+    poster_colorbar.update_ticks()
+    poster_colorbar.ax.tick_params(labelsize=9)
+
+    poster_figure.savefig(
+        destination / "weekly_rates_map_poster.png", dpi=300,
+        bbox_inches="tight", facecolor=poster_figure.get_facecolor(),
+    )
+    poster_figure.savefig(
+        destination / "weekly_rates_map_poster.pdf", bbox_inches="tight",
+        facecolor=poster_figure.get_facecolor(), dpi=300,
+    )
+    plt.close(poster_figure)
 
 
 def parse_args() -> argparse.Namespace:

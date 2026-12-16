@@ -1,5 +1,5 @@
 {
-  "input": "/home/biazzin/git/AIedes/experiments/counter/tests/vectornet_autoregressive/results/vectornet_autoregressive_predictions.csv",
+  "input": "experiments/counter/vectornet/autoregressive/results/vectornet_autoregressive_predictions.csv",
   "observations": 280,
   "traps": 40,
   "metrics": {

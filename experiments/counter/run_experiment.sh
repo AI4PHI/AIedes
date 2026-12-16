@@ -2,8 +2,8 @@
 set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd -- "$SCRIPT_DIR/../.." && pwd)"
-PYTHON_BIN="${PYTHON:-/home/biazzin/conda-envs/aiedes-env/bin/python}"
-if [[ ! -x "$PYTHON_BIN" ]]; then
+PYTHON_BIN="${PYTHON:-python}"
+if ! command -v "$PYTHON_BIN" >/dev/null; then
     echo "Python executable missing: $PYTHON_BIN (set PYTHON to your environment's Python)" >&2
     exit 1
 fi

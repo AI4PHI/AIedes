@@ -1,9 +1,8 @@
 {
-  "R2_scatter_plot.pdf": "Original train/test layout. Each training point averages the 20 models trained on that observation (four folds x five seeds). Each test point averages five held-out seed models. Test predictions recomputed from selected checkpoints and verified against saved predictions.",
-  "R2_scatter_plot_with_log.pdf": "Original four panels: train/test raw, then train/test log1p.",
-  "ablation": "Original dropout columns, architecture colors, input order and selected-model star. Grid mean +/- SE across five folds; no performance filtering. Original axis limits expanded only when needed.",
-  "bland_altman_test.pdf": "Original single raw-scale panel. Descriptive mean difference +/- 1.96 population SD, matching the original notebook; no significance claim.",
-  "most_populated_traps_time_series.pdf": "Original nine AIMSurv and three VectorNet traps, 6x2 layout and cached original location basemap. AIMSurv uses held-out seed ensembles; VectorNet uses the 25 selected fold/seed models. As in the original, ISO weeks are aligned to a shared June-December axis, with centered three-week smoothing; AIMSurv observations are from 2020 and VectorNet from 2021. Original y limits expanded when needed to show every point.",
+  "R2_scatter_plot.pdf": "Held-out-trap predictions (mean of five seeds) on raw and log1p scales, with fitted and equality lines.",
+  "bland_altman_test.pdf": "Held-out-trap predictions; mean difference +/- 1.96 SD.",
+  "most_populated_traps_time_series.pdf": "Nine AIMSurv traps (held-out seed ensembles, 2020) and three VectorNet traps (25 fold/seed models, 2021); ISO weeks on a shared June-December axis, centred three-week smoothing.",
+  "nn_results_by_dropout*.pdf": "All screened configurations; mean +/- SE across the five trap folds; no performance filtering.",
   "selected_model": {
     "dropout": 0.2,
     "fields": [
@@ -21,6 +20,5 @@
     ],
     "window": 90
   },
-  "weekly_rates_map.png": "Deferred: European daily climate grid required.",
-  "window_sensitivity.pdf": "Architecture/dropout averages within each fold, then mean and fold SE; WMSLE only."
+  "window_sensitivity.pdf": "WMSLE only; architectures and dropout rates averaged within each fold, then mean +/- SE across folds."
 }

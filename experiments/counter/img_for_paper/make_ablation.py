@@ -1,4 +1,4 @@
-"""Counter notebook layouts with fixed-fold revision statistics."""
+"""Counter screening figures: inputs, losses, dropout, architectures and climate-history windows."""
 import argparse
 from pathlib import Path
 

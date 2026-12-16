@@ -5,6 +5,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
 from matplotlib.lines import Line2D
 
 from AIedes.utils.counter_experiment import write_json
@@ -200,21 +201,17 @@ def make_bland_altman(output, destination=None):
     sd = float(difference.std(ddof=0))
     lower, upper = bias - 1.96 * sd, bias + 1.96 * sd
 
-    fig, axis = plt.subplots(figsize=(8, 6))
-    axis.scatter(mean, difference, s=10, alpha=.25,
-                 edgecolors='none', rasterized=True)
-    axis.axhline(bias, color='.3', linestyle='--',
-                 label=f'Mean difference = {bias:.2f}')
-    axis.axhline(upper, color='#C44E52', linestyle='--',
-                 label=f'+1.96 SD = {upper:.2f}')
-    axis.axhline(lower, color='#C44E52', linestyle='--',
-                 label=f'-1.96 SD = {lower:.2f}')
-    axis.set(xlabel='Mean of predicted and observed rates',
-             ylabel='Predicted minus observed rate',
-             title='Held-out-trap agreement')
-    axis.legend()
-    fig.tight_layout()
-    fig.savefig(destination / 'bland_altman_test.pdf', bbox_inches='tight', dpi=300)
+    with sns.plotting_context('notebook'), sns.axes_style('whitegrid'), sns.color_palette('deep'):
+        fig, axis = plt.subplots(figsize=(8, 6))
+        axis.scatter(mean, difference, alpha=.5)
+        axis.axhline(bias, color='gray', linestyle='--', label=f'Mean diff = {bias:.2f}')
+        axis.axhline(upper, color='red', linestyle='--', label=f'+1.96 SD = {upper:.2f}')
+        axis.axhline(lower, color='red', linestyle='--', label=f'-1.96 SD = {lower:.2f}')
+        axis.set(xlabel='Mean of predicted and actual', ylabel='Predicted \u2212 Actual',
+                 title='Bland-Altman Plot (out-of-fold test set)')
+        axis.legend()
+        fig.tight_layout()
+    fig.savefig(destination / 'bland_altman_test.pdf')
     plt.close(fig)
     write_json(destination / 'bland_altman_statistics.json', {
         'raw': {'bias': bias, 'sd_ddof': 0,
@@ -223,7 +220,7 @@ def make_bland_altman(output, destination=None):
 
 
 def make_scatter(output, destination=None):
-    """Pipeline entry point retained for the complete paper-figure workflow."""
+    """Held-out-trap scatter (Fig. 5) and Bland-Altman plot (SI)."""
     metrics = make_heldout_scatter(output, destination)
     make_bland_altman(output, destination)
     return metrics

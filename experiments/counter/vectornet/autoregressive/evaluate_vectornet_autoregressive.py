@@ -1,4 +1,4 @@
-"""Evaluate the completed zero-start autoregressive ensemble on VectorNet."""
+"""The 25 autoregressive [64,32] models on VectorNet, previous rates predicted recursively from zero."""
 
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def main() -> None:
             path = args.jobs / f"64_32_seed{seed}_fold{fold}" / f"fold{fold}" / "model.pt"
             if not path.is_file():
                 raise FileNotFoundError(path)
-            model_paths.append(str(path))
+            model_paths.append(str(Path(path).resolve().relative_to(ROOT)))
             predictions.append(load_prediction(path, external))
 
     external["target"] = external["weeklyRates"].to_numpy(float)

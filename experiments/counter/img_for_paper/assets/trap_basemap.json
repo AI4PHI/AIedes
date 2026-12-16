@@ -1,0 +1,10 @@
+{
+  "extent": [
+    0.0,
+    2504688.542848655,
+    3757032.814272984,
+    6261721.357121639
+  ],
+  "source": "CartoDB Positron tiles at zoom 5 (Web Mercator extent above), taken from the first version of the time-series figure so the map does not need a download",
+  "attribution": "(C) OpenStreetMap contributors (C) CARTO"
+}

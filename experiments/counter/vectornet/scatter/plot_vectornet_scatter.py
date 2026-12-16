@@ -1,4 +1,4 @@
-"""Create observed-versus-predicted scatter plots for VectorNet validation."""
+"""Observed versus predicted weekly rates on VectorNet, before and from 1 September 2021."""
 
 from __future__ import annotations
 
@@ -93,12 +93,13 @@ def make_plot(input_path: Path, output_dir: Path, label: str | None = None) -> d
     plt.close(fig)
 
     report = {
-        "input": str(input_path),
+        "input": str(Path(input_path).resolve().relative_to(ROOT)),
         "observations": int(len(frame)),
         "traps": int(frame["id_trap"].nunique()) if "id_trap" in frame else None,
         "metrics": metrics,
-        "uncertainty": "±1 standard deviation across the 25 observed-lag fold/seed predictions",
     }
+    if ensemble_sd is not None:
+        report["uncertainty"] = "±1 standard deviation across the 25 observed-lag fold/seed predictions"
     (output_dir / "vectornet_scatter_metrics.json").write_text(json.dumps(report, indent=2) + "\n")
     return metrics
 

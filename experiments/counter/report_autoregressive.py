@@ -1,4 +1,11 @@
-"""Aggregate the five-seed, five-fold autoregressive predictions."""
+"""Scores of the dedicated autoregressive Counter (Table 2 and SI architecture table).
+
+Averages the five seeds of each trap fold and scores the pooled out-of-fold
+predictions on the 5,036 rows of Table 2.
+
+    PYTHONPATH=src python experiments/counter/report_autoregressive.py --architecture 64_32
+    PYTHONPATH=src python experiments/counter/report_autoregressive.py --architecture 64
+"""
 
 from __future__ import annotations
 
@@ -20,6 +27,7 @@ def metrics(data: pd.DataFrame) -> dict[str, float]:
         "log_r2": float(1 - np.sum((ly - lp) ** 2) / np.sum((ly - ly.mean()) ** 2)),
         "rmse": float(np.sqrt(np.mean((y - p) ** 2))),
         "rmsle": float(np.sqrt(np.mean((ly - lp) ** 2))),
+        "accuracy": float(np.mean((y > 0) == (p >= 1))),  # zero/non-zero, as in counter_eval
     }
 
 

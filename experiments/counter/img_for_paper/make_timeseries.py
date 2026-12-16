@@ -1,4 +1,4 @@
-"""Original twelve-trap Counter figure, using revision predictions and cached basemap."""
+"""Weekly rates at twelve AIMSurv and VectorNet traps (Fig. 6), with a cached location map."""
 from pathlib import Path
 from AIedes.utils.counter_experiment import read_json
 
@@ -29,7 +29,7 @@ def make_timeseries(output, destination=None):
             raise ValueError('Prediction and observation dates disagree')
         joined = joined.loc[joined.id_trap.isin(ids)].copy()
         if set(joined.id_trap) != set(ids):
-            raise ValueError(f'Missing original {dataset} traps')
+            raise ValueError(f'Missing selected {dataset} traps')
         joined['dataset'] = dataset
         if dataset == 'VectorNet':
             joined['country'] = 'Italy'
@@ -187,7 +187,7 @@ def make_timeseries(output, destination=None):
         ])
         # cosmetics
         ax.set_xlim(START, END)
-        # Preserve original scale unless revised weekly points would be clipped.
+        # Keep the panel's y limit unless a point would be clipped.
         maximum = max(float(all_targ.max()), float((all_pred + pred_sd).max()))
         if maximum > y_max:
             y_max = np.ceil(maximum * 1.05 / 20) * 20
@@ -291,8 +291,8 @@ def make_timeseries(output, destination=None):
 
     # basemap first (fixed zoom; keep your limits)
     assets = Path(__file__).parent / 'assets'
-    basemap = read_json(assets / 'legacy_trap_basemap.json')
-    ax_map.imshow(plt.imread(assets / 'legacy_trap_basemap-000.png'), extent=basemap['extent'], interpolation='bilinear')
+    basemap = read_json(assets / 'trap_basemap.json')
+    ax_map.imshow(plt.imread(assets / 'trap_basemap.png'), extent=basemap['extent'], interpolation='bilinear')
     ax_map.set_xlim(basemap['extent'][:2]); ax_map.set_ylim(basemap['extent'][2:])
     ax_map.text(.005,.005,basemap['attribution'],transform=ax_map.transAxes,fontsize=8,va='bottom',zorder=10)
 
@@ -315,7 +315,7 @@ def make_timeseries(output, destination=None):
     # Create comprehensive legend including marker points
     from matplotlib.lines import Line2D
 
-    # Get original legend handles and labels (for line types)
+    # Legend handles and labels (line types)
     handles, labels = axes[0,0].get_legend_handles_labels()
 
     # Add marker legend entries for actual and predicted points
