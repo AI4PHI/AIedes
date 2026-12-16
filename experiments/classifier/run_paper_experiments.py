@@ -3,8 +3,7 @@
 
 This driver deliberately reuses the project classifier model, data loader,
 training loop, and evaluation functions.  It adds explicit split bookkeeping,
-training-only scaling, reproducible seeds, and plain result tables required for
-the revised manuscript.
+training-only scaling, reproducible seeds, and plain result tables used in the paper.
 """
 
 from __future__ import annotations

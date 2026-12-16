@@ -7,7 +7,13 @@ name = "AIedes"
 version = "0.1.0"
 description = "A data-driven framework for estimating mosquito presence and abundance using neural networks."
 authors = [
-  { name = "Your Name", email = "your@email.com" }
+  { name = "Indaco Biazzo", email = "indaco.biazzo@ec.europa.eu" },
+  { name = "Lia Orfei" },
+  { name = "Ioannis Kioutsioukis" },
+  { name = "Lea Schuh", email = "lea.schuh@ec.europa.eu" },
+  { name = "Céline Gossner" },
+  { name = "Olivier Briet" },
+  { name = "Peter V. Markov" },
 ]
 requires-python = ">=3.11"
 dependencies = [

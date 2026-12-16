@@ -1,111 +1,73 @@
-# Classifier paper workflow
+# AIedes-Classifier
 
-This directory contains the reproducible analyses used for the
-AIedes-Classifier results in the manuscript. The legacy `run_exp.py` and the
-notebooks under `results/` are retained temporarily for historical reference;
-they are not the source of the revised paper metrics or figures.
+Presence or absence of *Ae. albopictus* in each 12.5 km grid cell from the 2011-2020
+monthly means of temperature and precipitation (CORDEX EUR-11, MPI-ESM-LR / SMHI-RCA4).
+Labels: ECDC/EFSA VectorNet maps (NUTS3), filtered by fixed climatic suitability limits.
+Commands run from the repository root with `PYTHONPATH=src`; each fit uses one CPU thread.
 
-## Environment
-
-Create and activate the repository environment, install PyTorch for the local
-platform, and install the package in editable mode:
-
-```bash
-conda env create -f environment.yml
-conda activate aiedes-env
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-pip install -e .
-```
-
-The commands below assume they are executed from the repository root. The
-source table is the tracked archive
-`experiments/classifier/data/ecdc_albopictus_cordex_2020.zip`.
-
-## Complete run
+## Full run (Figs. 2 and 4, SI Fig. S1, Classifier numbers in the text)
 
 ```bash
 AIEDES_JOBS=32 experiments/classifier/run_all_paper_results.sh
 ```
 
-Each model fit uses one CPU thread. `AIEDES_JOBS` controls the number of
-independent fits run concurrently. Existing `paper_results` are moved to a
-timestamped local backup before a complete run.
+Input: `data/ecdc_albopictus_cordex_2020.zip` (in Git). An existing `paper_results/` is
+moved to a dated backup first. The run:
 
-## Analysis stages
+1. checks the data and builds the climate-filtered target (`paper_pipeline/prepare_classifier_data.py`);
+2. makes a stratified 80/20 split;
+3. compares 14 architectures and two input sets by five-fold validation inside the 80%;
+4. scores five seeds of the selected model ([50,50,50], monthly temperature and
+   precipitation) on the untouched 20%;
+5. out-of-fold predictions on every cell for the selected network and the
+   no-hidden-layer (logistic) model: five random folds, and five folds of whole NUTS3
+   regions, five seeds each;
+6. draws the figures into `paper/img/`.
 
-The complete launcher performs the following operations:
+Feature scaling is fitted on the training rows of each fit. Finished fits are saved in
+`paper_results/checkpoints/` (not in Git), so the run can be restarted.
 
-1. checks the source data and constructs the climate-filtered binary target;
-2. creates a fixed stratified 80/20 random split;
-3. compares 14 architectures and two input sets by five-fold validation within
-   the 80% training partition (140 fits);
-4. evaluates five seeds of the selected model on the untouched 20% partition;
-5. creates full-coverage random out-of-fold predictions for the no-hidden-layer
-   logistic-equivalent model and selected neural network, using five seeds per
-   fold;
-6. repeats the two-model comparison while withholding complete NUTS3 regions;
-7. renders the main random comparison, SI NUTS3 comparison, and model-selection
-   figures from saved result tables.
+## Results (`paper_results/`)
 
-The selected configuration is held fixed during the random out-of-fold and
-NUTS3 comparisons. The NUTS3 experiment is a spatial-transfer evaluation, not
-another architecture search.
+| File | Content |
+|---|---|
+| `selected_configuration.json`, `inner_validation_*.csv` | Architecture and input selection |
+| `main_outer_test_*` | Untouched 20% test |
+| `models/main_outer_test/seed_*.pt` | The five models of the paper (weights, inputs, scaling) |
+| `main_random_oof_map_*` | Random out-of-fold predictions and metrics (Fig. 4) |
+| `nuts3_*` | NUTS3 held-out-region predictions, metrics and split (SI) |
 
-To rerun only the two full-coverage comparisons after selection has completed:
-
-```bash
-python experiments/classifier/run_paper_experiments.py \
-  --stage comparisons \
-  --data experiments/classifier/paper_results/input/copernicus_classifier_prepared.csv.gz \
-  --output-dir experiments/classifier/paper_results \
-  --epochs 500 \
-  --batch-size 4096 \
-  --jobs 32
-```
-
-Completed comparison fits are checkpointed under
-`paper_results/checkpoints/`, so the command resumes after interruption.
-
-## Principal outputs
-
-- `selected_configuration.json`: selected input set and architecture.
-- `inner_validation_metrics.csv`: architecture/input results for every fold.
-- `main_outer_test_ensemble_metrics.json`: untouched 20% test performance.
-- `main_random_oof_map_predictions.csv`: full-coverage random held-out
-  predictions for logistic and AIedes models.
-- `main_random_oof_map_metrics_by_fold.csv`: random per-seed and ensemble fold
-  metrics.
-- `main_random_oof_map_metrics_pooled.csv`: random pooled map metrics.
-- `nuts3_held_region_predictions.csv`: full-coverage predictions from models
-  that did not train on the corresponding NUTS3 region.
-- `nuts3_metrics_by_fold.csv`: NUTS3 per-seed and ensemble fold metrics.
-- `nuts3_metrics_pooled.csv`: pooled held-region metrics for both models.
-- `nuts3_ensemble_summary.csv`: mean and standard deviation across regional
-  folds for both models.
-- `nuts3_split_manifest.csv`: NUTS3 regions assigned to each fold.
-
-All row-level prediction tables include stable row identifiers, coordinates,
-the target, and fold assignment. Feature scaling is fitted separately using
-only the training observations in each fit.
-
-## Figure generation
+Figures only:
 
 ```bash
-python experiments/classifier/img_for_paper/make_classifier_comparison_map.py \
-  --evaluation random
-
-python experiments/classifier/img_for_paper/make_classifier_comparison_map.py \
-  --evaluation nuts3
-
-python experiments/classifier/img_for_paper/make_combined_loss_acc.py
+python experiments/classifier/img_for_paper/make_classifier_comparison_map.py --evaluation random   # Fig. 4
+python experiments/classifier/img_for_paper/make_classifier_comparison_map.py --evaluation nuts3    # SI Fig. S1
+python experiments/classifier/img_for_paper/make_combined_loss_acc.py                              # Fig. 2
 ```
 
-The map script uses Natural Earth coastlines and borders from the local Cartopy
-cache. The generated paper files are written directly to `paper/img/`.
+## Further analyses (no training unless stated)
 
-## Files intended for version control
+| Command | Output | Content |
+|---|---|---|
+| `python experiments/classifier/unmasked_cells_metrics.py` | `paper_results/unmasked_cells_metrics.csv` | Metrics on all cells and on the 41,056 cells not changed by the climate mask (SI) |
+| see below (training) | `paper_results_era5_land/` | The whole run with ERA5-Land instead of CORDEX (SI) |
+| `python experiments/classifier/europe_classifier_map.py --cordex-dir DIR` | `paper_results/europe_projection/` | Presence probability on every CORDEX cell, the mask of Fig. 7 |
 
-Commit the scripts, documentation, compact CSV/JSON metrics, split manifests,
-paper-facing prediction tables, and final figures. Do not commit prepared input
-copies, model weights, per-fit checkpoints, partial files, timestamped backups,
-Python caches, or LaTeX build intermediates.
+ERA5-Land run, with `data/ecdc_albopictus_era5_land_2020.zip` (the ERA5-Land table of the
+datasets repository; 1,502 labelled cells without an ERA5-Land land value are dropped):
+
+```bash
+python experiments/classifier/paper_pipeline/prepare_classifier_data.py \
+  --source experiments/classifier/data/ecdc_albopictus_era5_land_2020.zip \
+  --output-dir experiments/classifier/paper_results_era5_land/input --drop-missing-climate
+python experiments/classifier/run_paper_experiments.py --stage all --jobs 25 \
+  --data experiments/classifier/paper_results_era5_land/input/copernicus_classifier_prepared.csv.gz \
+  --output-dir experiments/classifier/paper_results_era5_land
+```
+
+`europe_classifier_map.py` needs the CORDEX monthly files `tas_*` and `pr_*` for 2011-2020
+(folder `data/classifier/data/inputs` of the datasets repository). It checks that its
+climatology reproduces the features of the labelled cells and that the models reproduce
+their saved test probabilities.
+
+The comparison with WorldClim variables (SI Fig. S2) is in `worldclim_comparison/`.

@@ -1,4 +1,4 @@
-"""Scientific integrity checks for the fixed-budget, multi-loss revision."""
+"""Integrity checks of the Counter experiment: folds, losses, fixed epochs, reloads and metrics."""
 from pathlib import Path
 import tempfile
 import unittest

@@ -1,219 +1,66 @@
 # AIedes
 
-**AIedes** is a data-driven framework for estimating mosquito presence and abundance using neural networks. 
+Neural-network models of the presence and abundance of *Aedes albopictus* in Europe:
 
----
+- **AIedes-Classifier**: presence or absence on a 12.5 km grid, from the 2011-2020 monthly
+  climatology of temperature and precipitation (CORDEX).
+- **AIedes-Counter**: weekly egg-laying rate at an ovitrap, from the previous 90 days of
+  ERA5-Land temperature, dew point and precipitation, with or without previous egg counts.
 
-## 📦 Installation
+This repository contains the code, the saved models and the result tables of the paper.
+The library is in `src/AIedes`; the analyses are in `experiments/classifier` and
+`experiments/counter`, each with its own README.
 
-We recommend creating a dedicated `conda` environment to ensure compatibility with dependencies.
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/f7/AIedes.git
-cd AIedes
-```
-
-### 2. Create and activate the environment
+## Installation
 
 ```bash
 conda env create -f environment.yml
 conda activate aiedes-env
-```
-
-### 2.1. Install PyTorch
-
-Before installing the package, ensure that PyTorch is installed in your environment. You can install PyTorch by following the instructions on the [official PyTorch website](https://pytorch.org/get-started/locally/). For example:
-
-```bash
-pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
-```
-
-Replace the URL with the appropriate one for your system and hardware (e.g., GPU support).
-
-### 2.2. Install the package
-
-You have two options for installing the package:
-
-#### Option 1: Standard installation
-
-For a standard installation, use the following command:
-
-```bash
-pip install .
-```
-
-This will install the package in a non-editable mode.
-
-#### Option 2: Developer installation
-
-If you are a developer and want to install the package in editable mode, use the following command:
-
-```bash
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # or the build for your hardware
 pip install -e .
 ```
 
-### 2.3. Download Required Datasets
+The results were produced with Python 3.12 and PyTorch 2.6 on CPUs, one thread per fit.
 
-Two datasets are required to run the AIedes experiments:
+## Data
 
-#### Required Datasets:
-1. **ECDC Albopictus 2023 Cordex 2020** (compressed CSV archive)
-   - **Purpose**: Classifier experiments (presence/absence prediction)
-   - **Location**: Place in `experiments/classifier/data/`
+The datasets are published by the European Commission, Joint Research Centre:
+*Harmonised climate and Aedes albopictus arboviral vector mosquito surveillance datasets
+for the European continent*, doi:[10.2905/e4e68952-a02f-460d-8f85-eb630742741d](https://doi.org/10.2905/e4e68952-a02f-460d-8f85-eb630742741d).
 
-2. **AIMSurv Albopictus 2020 ERA5-Land** (`.pkl` format)
-   - **Purpose**: Counter experiments (abundance estimation)
-   - **Location**: Place in `experiments/counter/data/`
+| File | Use | Where |
+|---|---|---|
+| `ecdc_albopictus_cordex_2020.zip` | Classifier | in the repository (`experiments/classifier/data/`) |
+| `AIMSurv_albopictus_2020_era5_land.pkl` | Counter | download into `experiments/counter/data/`, then run `python experiments/counter/data/dataset_source_code/create_eggs_dataset.py` |
+| `eggs_y_norm_7days_vectorNet.pkl` | Counter, external validation | in the repository (`experiments/counter/data/`) |
 
-#### Data Source:
-These datasets are officially published and available from:
+The Europe maps also need gridded climate files (see `experiments/counter/README.md`).
 
-**European Commission, Joint Research Centre (JRC) (2026)**: *Harmonised climate and Aedes albopictus arboviral vector mosquito surveillance datasets for the European continent*. European Commission, Joint Research Centre (JRC) [Dataset] doi: [10.2905/e4e68952-a02f-460d-8f85-eb630742741d](https://doi.org/10.2905/e4e68952-a02f-460d-8f85-eb630742741d)
+## Paper results
 
-#### Dataset Structure:
-```
-experiments/
-├── classifier/data/
-│   └── ecdc_albopictus_cordex_2020.zip  # For presence/absence experiments
-└── counter/data/
-    └── AIMSurv_Albopictus_2020_ERA5_Land.pkl  # For abundance experiments
-```
+Commands run from the repository root with `PYTHONPATH=src`. "Saved" means the result
+can be redrawn from files in the repository, without training.
 
-**Note**: The datasets contain harmonized climate and surveillance data for Aedes albopictus across European regions, integrating ECDC surveillance records with CORDEX/ERA5-Land climate reanalysis data.
+| Result | Command | Saved |
+|---|---|---|
+| Fig. 1 (workflow) | `python experiments/img_for_paper/render_figure.py` | yes |
+| Fig. 2, Fig. 4, SI Fig. S1; Classifier numbers in the text | `experiments/classifier/run_all_paper_results.sh` (full run), or the figure scripts in `experiments/classifier/README.md` | yes |
+| Fig. 3, Fig. 5, Fig. 6, SI Figs. S3-S6; SI Table S1 | `experiments/counter/run_experiment.sh` (full run), then `python -m experiments.counter.img_for_paper.make_figures --regenerate` | yes |
+| Table 2 | `experiments/counter/results/reports/performance_cohorts.csv` and `python experiments/counter/report_autoregressive.py` | yes |
+| SI Table S2 (autoregressive architectures) | `experiments/counter/run_autoregressive.sh`, then `report_autoregressive.py --architecture 64_32` and `--architecture 64` | yes |
+| Fig. 7 (Europe map) | see "Europe map" in `experiments/counter/README.md` | yes |
+| VectorNet validation | `experiments/counter/vectornet/README.md` | yes |
+| Counter at new sites, nested selection | `./reproduce.sh site-validation`, `./reproduce.sh trap-validation` (tables only: `site-tables`, `trap-tables`) | yes |
+| Classifier on ERA5-Land, masked cells, CORDEX vs ERA5-Land | `experiments/classifier/README.md` | yes |
+| SI Fig. S2 (WorldClim) | `experiments/classifier/worldclim_comparison/README.md` | models only |
 
-### 3. Running Experiments
+`./reproduce.sh check` runs the automatic tests; `./reproduce.sh extra-checks` recomputes
+the additional comparison tables.
 
-AIedes provides two main experiment types: **Classifier** (presence/absence prediction) and **Counter** (abundance estimation). Each has multiple execution options from quick tests to comprehensive grid searches.
+## Citation
 
-#### 🧪 **Quick Start - Testing Your Setup**
+If you use this code, please cite the paper and the datasets above.
 
-Before running full experiments, test your installation:
+## License
 
-```bash
-# Test classifier pipeline components
-python -m unittest tests/test_classifier_revision.py
-
-# Test counter pipeline
-cd ../counter
-./test.sh  # Smoke test with 1 epoch
-```
-
-#### 🎯 **Classifier Experiments** (Presence/Absence Prediction)
-
-The revised paper workflow, its validation design, commands, and output files
-are documented in
-[`experiments/classifier/README.md`](experiments/classifier/README.md).
-
-**Complete paper analysis:**
-```bash
-AIEDES_JOBS=32 experiments/classifier/run_all_paper_results.sh
-```
-
-#### 📊 **Counter Experiments** (Abundance Estimation)
-
-**Basic Usage:**
-```bash
-cd experiments/counter
-
-# Single experiment with default parameters
-python run.py --model_type positive_ff --num_epochs 1000
-
-# Advanced model with custom loss function
-python run.py \
-    --model_type hurdle \
-    --loss_type FrequencyWeightedZINBLoss \
-    --hidden_dim 64 \
-    --num_layers 3 \
-    --dropout 0.2 \
-    --num_epochs 3000 \
-    --variables "t2m_mean_znorm d2m_mean_znorm tp_sum_znorm p1zn p2zn"
-```
-
-**Grid Search Experiments:**
-```bash
-# Main comprehensive grid search (recommended)
-./run_all.sh
-```
-
-**Key Parameters:**
-- `--model_type`: `"positive_ff"`, `"positive_lstm"`, `"positive_mha"`, `"hurdle"`
-- `--loss_type`: `"ZINBLoss"`, `"FrequencyWeightedMSLE"`, `"FrequencyWeightedMSE"`, etc.
-- `--hidden_dim`: Hidden layer size (default: 30)
-- `--num_layers`: Number of layers (default: 3)
-- `--variables`: Climate features to use (supports statistical aggregations)
-- `--dropout`: Dropout rate (default: 0.01)
-- `--device`: `"cpu"`, `"cuda"`, or `"mps"` (auto-detected)
-
-**Note:** The `./run_all.sh` script runs comprehensive experiments with multiple loss types (`ZINBLoss`, `FrequencyWeightedMSLE`, `FrequencyWeightedMSE`), dropout rates, layer configurations, and variable combinations automatically.
-
-#### 🔧 **Advanced Configuration**
-
-**Variable Usage:**
-```bash
-# Standard normalized climate variables + previous rates
---variables "t2m_mean_znorm d2m_mean_znorm tp_sum_znorm p1zn p2zn"
-
-# With statistical aggregations (weekly means)
---variables "t2m_mean_znorm:mean d2m_mean_znorm:mean tp_sum_znorm:mean p1zn p2zn"
-
-# Minimal feature set (only previous rates)
---variables "p1zn p2zn"
-```
-
-**Variable Types:**
-- `*_znorm`: Z-score normalized climate features (created at runtime)
-- `p1zn`: Previous period 1 rates (normalized, with presence flag)
-- `p2zn`: Previous period 2 rates (normalized, with presence flag)
-- `:mean`: Apply weekly mean aggregation to the variable
-
-**Model Architectures:**
-- `positive_ff`: Feed-forward with positive constraints
-- `positive_lstm`: LSTM for temporal patterns
-- `positive_mha`: Multi-head attention mechanism
-- `hurdle`: Zero-inflated hurdle model
-
-**Loss Functions for Count Data:**
-- `MSE`: Standard mean squared error
-- `FrequencyWeightedZINBLoss`: Weighted zero-inflated negative binomial
-- `Hurdle`: Two-stage hurdle model
-- `WeightedMSE`: Class-balanced MSE
-
-#### 📁 **Expected Outputs**
-
-**Classifier Results:**
-```
-experiments/classifier/results/
-├── *.pkl                    # Model results and metrics
-└── estimated_risk/          # Risk estimation outputs
-```
-
-**Counter Results:**
-```
-experiments/counter/
-├── test_results/            # Test outputs
-├── *.log                    # Training logs
-└── results_*/               # Experiment results by configuration
-```
-
-**Result Files Include:**
-- `.pth`: Trained model weights (PyTorch)
-- `.pkl`: Complete results with metrics, predictions, and metadata
-- `.png`: Training loss plots and visualizations
-- `.log`: Detailed training logs
-
-#### 🚀 **Performance Tips**
-
-- **GPU Acceleration**: Models automatically use CUDA if available
-- **Batch Sizes**: Start with defaults, increase if you have sufficient memory
-- **Early Stopping**: Models use validation-based early stopping (patience=50)
-- **Cross-Validation**: Use `--use_nuts3_split True` for geographic validation
-- **Grid Search**: Use provided shell scripts for hyperparameter optimization
-
-#### ⚠️ **Common Issues**
-
-- Ensure conda environment is activated: `conda activate aiedes`
-- For memory issues, reduce `--batch_size`
-- Check dataset placement in correct directories
-- Use `./test.sh` for initial pipeline verification
+See `LICENSE`.

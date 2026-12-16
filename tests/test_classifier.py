@@ -1,4 +1,4 @@
-"""Focused tests for the revised classifier paper workflow."""
+"""Tests of the Classifier workflow: training-only scaling, metrics and NUTS3 folds."""
 
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ assert SPEC.loader is not None
 SPEC.loader.exec_module(PIPELINE)
 
 
-class ClassifierRevisionTests(unittest.TestCase):
+class ClassifierTests(unittest.TestCase):
     def test_standardizer_uses_supplied_training_values(self):
         training = np.asarray([[0.0, 10.0], [2.0, 10.0]], dtype=np.float32)
         held_out = np.asarray([[4.0, 12.0]], dtype=np.float32)
