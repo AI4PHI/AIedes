@@ -1,0 +1,55 @@
+{
+  "best_epoch_by_rollout_loss": 2978,
+  "candidate": {
+    "dropout": 0.2,
+    "fields": [
+      "t2m_mean",
+      "d2m_mean",
+      "tp_sum"
+    ],
+    "lag_order": 2,
+    "lags": true,
+    "learning_rate": 0.001,
+    "loss": "WMSLE",
+    "weekly": true,
+    "widths": [
+      64,
+      32
+    ],
+    "window": 90
+  },
+  "epochs": 3000,
+  "fold": 2,
+  "metrics": {
+    "FNR": 0.02912621359223301,
+    "FPR": 0.08536585365853659,
+    "TNR": 0.9146341463414634,
+    "TPR": 0.970873786407767,
+    "absence_baseline": 0.7992202729044834,
+    "accuracy": 0.9259259259259259,
+    "binary_accuracy": 0.9259259259259259,
+    "intercept": 2.0363410874819943,
+    "log_intercept": 0.1971469455617943,
+    "log_mse": 0.5182507228099371,
+    "log_r2": 0.7106388708810141,
+    "log_slope": 0.7646568776086282,
+    "n": 1026.0,
+    "nonzero_count": 206.0,
+    "nonzero_intercept": 9.225742314603453,
+    "nonzero_r2": 0.35619766339464365,
+    "nonzero_slope": 0.3208457999393684,
+    "pearson_r2": 0.5956814599558603,
+    "positive_fraction": 0.20077972709551656,
+    "r2": 0.492987904622353,
+    "rmse": 28.6629695559888,
+    "sensitivity": 0.970873786407767,
+    "slope": 0.3608819894359452,
+    "specificity": 0.9146341463414634
+  },
+  "mode": "value_only_recursive_zero_start",
+  "n_test": 1026,
+  "n_train": 4103,
+  "seconds": 12862.808583933,
+  "seed": 1,
+  "threads": 1
+}
