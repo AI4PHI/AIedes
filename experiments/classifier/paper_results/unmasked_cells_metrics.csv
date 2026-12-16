@@ -1,0 +1,13 @@
+evaluation,model,cells,n,accuracy,sensitivity,specificity,csi
+random,aiedes,all,45724,0.9907,0.9878,0.9923,0.9741
+random,aiedes,unmasked,41056,0.9898,0.9878,0.9911,0.9745
+random,aiedes,masked_predicted_absent,4668,0.9985,,,
+random,logistic,all,45724,0.8954,0.8534,0.9183,0.7425
+random,logistic,unmasked,41056,0.8905,0.8534,0.9146,0.7543
+random,logistic,masked_predicted_absent,4668,0.9379,,,
+nuts3,aiedes,all,45724,0.9198,0.8904,0.9359,0.7970
+nuts3,aiedes,unmasked,41056,0.9114,0.8904,0.9250,0.7982
+nuts3,aiedes,masked_predicted_absent,4668,0.9940,,,
+nuts3,logistic,all,45724,0.8875,0.8441,0.9112,0.7262
+nuts3,logistic,unmasked,41056,0.8812,0.8441,0.9054,0.7367
+nuts3,logistic,masked_predicted_absent,4668,0.9426,,,

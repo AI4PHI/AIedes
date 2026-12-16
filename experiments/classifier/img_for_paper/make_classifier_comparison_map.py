@@ -19,7 +19,12 @@ from matplotlib.patches import Patch
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_RESULTS = ROOT / "experiments/classifier/paper_results"
 RESULT_LABELS = ("True positive", "True negative", "False positive", "False negative")
-RESULT_COLORS = ("#2b8cbe", "#a6bddb", "#fd8d3c", "#de2d26")
+# Colour-blind-friendly palette: muted blues for correct predictions; ochre and brick red for the two
+# error types, which differ in lightness as well as hue (the earlier orange/red pair did not).
+RESULT_COLORS = ("#5b8db8", "#d9e4ee", "#e8b04a", "#b2433f")
+# Panel c: sensitivity and specificity reuse the true-positive and true-negative colours;
+# accuracy and CSI are neutral greys.
+METRIC_COLORS = {"Accuracy": "#4d4d4d", "Sensitivity": "#5b8db8", "Specificity": "#d9e4ee", "CSI": "#a3a3a3"}
 MODEL_COLUMNS = (
     ("logistic_probability", "a. Simplest neural network\n(equiv. logistic regression)", "logistic"),
     ("nn_probability", "b. AIedes-classifier", "aiedes"),
@@ -97,10 +102,13 @@ def plot_map_axis(
     categories = result_categories(table, probability_column)
     for category, color in enumerate(RESULT_COLORS):
         subset = table.loc[categories == category]
+        # Mercator stretches cells towards the north: grow the markers there so the
+        # northern grid is drawn as solid as the southern one.
+        stretch = (np.cos(np.radians(45)) / np.cos(np.radians(subset["latitude"].to_numpy()))) ** 2
         axis.scatter(
             subset["longitude"],
             subset["latitude"],
-            s=2.0,
+            s=2.0 * np.maximum(1.0, stretch),
             color=color,
             alpha=0.85,
             linewidths=0,
@@ -121,35 +129,55 @@ def plot_map_axis(
     )
 
 
-def plot_metrics(axis, metrics: pd.DataFrame) -> None:
+def plot_metrics(axis, metrics: pd.DataFrame, accuracy_only: bool = False) -> None:
     metric_columns = ["accuracy", "sensitivity", "specificity", "csi"]
     values = {
         model: metrics.set_index("model").loc[model, metric_columns].to_numpy(dtype=float) * 100
         for model in ("logistic", "aiedes")
     }
     x = np.arange(2)
-    width = 0.2
-    axis.bar(x - width, [values["logistic"][0], values["aiedes"][0]], width,
-             label="Accuracy", color="#4daf4a")
-    axis.bar(x, [values["logistic"][1], values["aiedes"][1]], width,
-             label="Sensitivity", color="#2b8cbe")
-    axis.bar(x + width, [values["logistic"][2], values["aiedes"][2]], width,
-             label="Specificity", color="#a6bddb")
-    axis.bar(x + 2 * width, [values["logistic"][3], values["aiedes"][3]], width,
-             label="CSI", color="#984ea3")
+    if accuracy_only:
+        accuracy = [values["logistic"][0], values["aiedes"][0]]
+        x = np.array([-0.22, 0.22])
+        bars = axis.bar(
+            x,
+            accuracy,
+            0.32,
+            color=("#355C7D", "#2A9D8F"),
+            edgecolor="#263746",
+            linewidth=0.8,
+        )
+        axis.bar_label(
+            bars,
+            fmt="%.1f%%",
+            padding=4,
+            fontsize=12,
+            color="black",
+            fontweight="bold",
+        )
+        axis.text(
+            0.02, 0.98, r"$\bf{c.\ Accuracy}$", transform=axis.transAxes,
+            fontsize=14, va="top", ha="left",
+        )
+        axis.set_xticks(x, ["Log. Reg.", "AIedes"])
+        axis.set_xlim(-0.55, 0.55)
+        lower = 60
+    else:
+        width = 0.2
+        for offset, (index, (label, color)) in zip((-1, 0, 1, 2), enumerate(METRIC_COLORS.items())):
+            axis.bar(x + offset * width, [values["logistic"][index], values["aiedes"][index]], width,
+                     label=label, color=color, edgecolor="#6b6b6b", linewidth=0.4)
+        axis.set_xticks(x + 0.1, ["Log. Reg.", "AIedes"])
+        lower = 50 if metrics[metric_columns].to_numpy().min() < 0.60 else 60
+        axis.text(0.03, 0.985, r"$\bf{c.\ Metrics}$", transform=axis.transAxes,
+                  fontsize=14, va="top", ha="left")
+        # Below the axis, so it never covers the bars.
+        axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=2, fontsize=11,
+                    frameon=False, handlelength=1.2, columnspacing=0.8)
     axis.yaxis.set_label_position("right")
     axis.yaxis.set_ticks_position("right")
-    axis.set_xticks(x + 0.1, ["Log. Reg.", "AIedes"])
-    lower = 50 if metrics[metric_columns].to_numpy().min() < 0.60 else 60
-    axis.set_ylim(lower, 105)
+    axis.set_ylim(lower, 108)
     axis.set_yticks(np.arange(lower, 101, 10))
-    axis.legend(
-        loc="upper left",
-        fontsize=12,
-        frameon=False,
-        title=r"$\bf{c. Metrics}$",
-        title_fontsize=14,
-    )
     axis.tick_params(axis="x", labelsize=13)
     axis.tick_params(axis="y", labelsize=12)
 
@@ -176,6 +204,11 @@ def main() -> None:
     parser.add_argument("--evaluation", choices=("random", "nuts3"), required=True)
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--accuracy-only",
+        action="store_true",
+        help="Show one accuracy bar per model instead of all four metrics.",
+    )
     arguments = parser.parse_args()
     output = arguments.output or default_output(arguments.evaluation)
 
@@ -208,17 +241,18 @@ def main() -> None:
     metric_axis = figure.add_subplot(grid[0, 2])
     for index, (axis, (column, title, _)) in enumerate(zip(axes, MODEL_COLUMNS)):
         plot_map_axis(axis, table, column, title, extent, 0.90 if index == 0 else 0.94)
-    plot_metrics(metric_axis, metrics)
+    plot_metrics(metric_axis, metrics, accuracy_only=arguments.accuracy_only)
 
     legend_handles = [
         Patch(color=color, label=label)
         for label, color in zip(RESULT_LABELS, RESULT_COLORS)
     ]
-    figure.legend(
+    figure.legend(  # below the two maps, so it covers no land
         handles=legend_handles,
-        bbox_to_anchor=(0.025, 0.66),
-        loc="center left",
-        frameon=True,
+        bbox_to_anchor=(0.40, 0.035),
+        loc="upper center",
+        ncol=4,
+        frameon=False,
         fontsize=12,
     )
     for axis in (*axes, metric_axis):

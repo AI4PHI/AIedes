@@ -1,0 +1,31 @@
+test_fold,model,selection,config_id,epochs,loss,input_variables,window,widths,dropout,validation_r2,validation_log_r2
+1,observed_history,nested,f199814fa490,1000,ZINB,t2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,90,"[32, 16]",0.20000,0.39314,0.51550
+1,observed_history,published,8bec14a3ec4c,100,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,[64],0.20000,0.30682,0.54061
+1,autoregressive,nested,f29839a9c39f,3000,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,90,"[64, 32]",0.20000,0.26522,0.44816
+1,autoregressive,published,d9dea8eb1385,200,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,"[64, 32]",0.20000,0.26620,0.38582
+1,climate_only,nested,e6f1665bce23,3000,WMSLE,t2m_mean_znorm(mean); tp_sum_znorm(mean),60,"[64, 32]",0.00000,0.30460,0.47792
+1,climate_only,published,450f9e361ceb,3000,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean),90,"[64, 32]",0.00000,0.28532,0.42080
+2,observed_history,nested,9ed94c4a9b48,1000,WMSLE,t2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,60,"[64, 32]",0.20000,0.29573,0.62658
+2,observed_history,published,8bec14a3ec4c,200,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,[64],0.20000,0.29704,0.52958
+2,autoregressive,nested,f29839a9c39f,3000,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,90,"[64, 32]",0.20000,0.19055,0.47733
+2,autoregressive,published,d9dea8eb1385,100,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,"[64, 32]",0.20000,0.14764,0.43816
+2,climate_only,nested,96f691985ac3,3000,ZINB,t2m_mean_znorm(mean); tp_sum_znorm(mean),90,"[32, 16]",0.20000,0.26939,0.44845
+2,climate_only,published,450f9e361ceb,200,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean),90,"[64, 32]",0.00000,0.21683,0.47084
+3,observed_history,nested,2a51f17fbf0c,1000,WMSLE,t2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,60,"[32, 16]",0.20000,0.30418,0.58056
+3,observed_history,published,8bec14a3ec4c,100,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,[64],0.20000,0.27464,0.51576
+3,autoregressive,nested,f29839a9c39f,400,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,90,"[64, 32]",0.20000,0.26699,0.48708
+3,autoregressive,published,d9dea8eb1385,200,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,"[64, 32]",0.20000,0.27131,0.44380
+3,climate_only,nested,bf949baaf40b,700,WMSLE,t2m_mean_znorm(mean); tp_sum_znorm(mean),90,"[64, 32]",0.20000,0.24781,0.51744
+3,climate_only,published,450f9e361ceb,700,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean),90,"[64, 32]",0.00000,0.25090,0.46613
+4,observed_history,nested,00751ebb0678,200,ZINB,t2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,90,"[64, 32]",0.20000,0.35284,0.56299
+4,observed_history,published,8bec14a3ec4c,200,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,[64],0.20000,0.29491,0.58428
+4,autoregressive,nested,02edaf32da81,200,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,90,"[64, 32]",0.00000,0.18848,0.52913
+4,autoregressive,published,d9dea8eb1385,100,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,"[64, 32]",0.20000,0.11552,0.43967
+4,climate_only,nested,bf949baaf40b,700,WMSLE,t2m_mean_znorm(mean); tp_sum_znorm(mean),90,"[64, 32]",0.20000,0.19848,0.50946
+4,climate_only,published,450f9e361ceb,400,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean),90,"[64, 32]",0.00000,0.19882,0.46532
+5,observed_history,nested,00751ebb0678,200,ZINB,t2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,90,"[64, 32]",0.20000,0.39306,0.59640
+5,observed_history,published,8bec14a3ec4c,200,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,[64],0.20000,0.32452,0.55726
+5,autoregressive,nested,f29839a9c39f,3000,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,90,"[64, 32]",0.20000,0.26972,0.53914
+5,autoregressive,published,d9dea8eb1385,700,WMSLE,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,90,"[64, 32]",0.20000,0.24491,0.46876
+5,climate_only,nested,289d2ef4650f,3000,WMSLE,t2m_mean_znorm(mean); tp_sum_znorm(mean),60,"[32, 16]",0.00000,0.30160,0.51274
+5,climate_only,published,450f9e361ceb,3000,WMSLE,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean),90,"[64, 32]",0.00000,0.25774,0.51526

@@ -1,0 +1,9 @@
+target,model,n,r2,log_r2,accuracy
+new trap (trap folds),observed_history,5036,0.5652,0.6785,0.9210
+new trap (trap folds),climate_only,5036,0.5192,0.6638,0.9208
+new trap (trap folds),autoregressive_daily,5036,0.5354,0.6634,0.9186
+new trap (trap folds),autoregressive_weekly,5036,0.4726,0.6732,0.9188
+new site (site folds),observed_history,5036,0.3215,0.4633,0.8699
+new site (site folds),climate_only,5036,0.2487,0.4817,0.8689
+new site (site folds),autoregressive_daily,5036,0.1826,0.3904,0.8620
+new site (site folds),autoregressive_weekly,5036,0.2599,0.5265,0.8791

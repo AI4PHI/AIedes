@@ -1,0 +1,16 @@
+test_fold,model,published,config_id,autoregressive,loss,lag_order,input_variables,widths,dropout,validation_r2,validation_log_r2
+1,observed_history,False,9ffe88b34372,False,ZINB,2,t2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,"[64, 32]",0.400000,0.395332,0.506685
+1,autoregressive,False,35a3179d6ec1,True,WMSLE,2,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,[64],0.200000,0.257873,0.314096
+1,climate_only,False,29abddcfb880,False,ZINB,0,t2m_mean_znorm(mean); tp_sum_znorm(mean),"[64, 32]",0.000000,0.276104,0.417797
+2,observed_history,False,7082a41309d2,False,WMSLE,2,t2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,[32],0.400000,0.299338,0.615695
+2,autoregressive,False,35a3179d6ec1,True,WMSLE,2,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,[64],0.200000,0.069735,0.208615
+2,climate_only,False,69d7b639fbe3,False,WMSLE,0,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean),"[64, 32]",0.000000,0.215034,0.355333
+3,observed_history,False,6a3140e37e8b,False,WMSLE,2,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,"[64, 32]",0.200000,0.311451,0.503239
+3,autoregressive,False,35a3179d6ec1,True,WMSLE,2,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,[64],0.200000,0.255764,0.275276
+3,climate_only,True,450f9e361ceb,False,WMSLE,0,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean),"[64, 32]",0.000000,0.286005,0.390141
+4,observed_history,False,4f1460d91d50,False,WMSLE,2,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,"[64, 32]",0.200000,0.310060,0.543313
+4,autoregressive,True,d9dea8eb1385,True,WMSLE,2,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,"[64, 32]",0.200000,0.108315,0.317224
+4,climate_only,False,e6f1665bce23,False,WMSLE,0,t2m_mean_znorm(mean); tp_sum_znorm(mean),"[64, 32]",0.000000,0.197277,0.460677
+5,observed_history,False,1ff1acbfa71f,False,ZINB,2,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean); p1zn; p2zn,"[32, 16]",0.400000,0.371227,0.529806
+5,autoregressive,True,d9dea8eb1385,True,WMSLE,2,t2m_mean_znorm; d2m_mean_znorm; tp_sum_znorm; p1zn; p2zn,"[64, 32]",0.200000,0.199660,0.334552
+5,climate_only,False,1c395e6a71ad,False,ZINB,0,t2m_mean_znorm(mean); d2m_mean_znorm(mean); tp_sum_znorm(mean),[64],0.000000,0.308421,0.395684

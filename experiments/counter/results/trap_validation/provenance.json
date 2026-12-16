@@ -1,0 +1,16 @@
+{
+  "epochs": 3000,
+  "experiment_id": "8a72dd73cb327b3da836b40a7044da5b93977f40037b197094c5467ae95de192",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "torch": "2.6.0",
+  "trap_folds": "0a27eaf4ac9e273ac040237b0f8574081bf797fa7caf83a9674206119ebed845",
+  "weekly_data": "7b55357d50deb7ddb63017a6adcd937a65b826c55582e36f24517a0ef8e41811"
+}

@@ -1,0 +1,5 @@
+model,n,n_cohort,r2,log_r2,accuracy
+observed_history,4863,5036,0.5660,0.6815,0.9212
+climate_only,4863,5036,0.5223,0.6710,0.9219
+autoregressive,4863,5036,0.5385,0.6692,0.9188
+neighbour_mean,4863,5036,0.4967,0.5900,0.9153

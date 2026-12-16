@@ -34,7 +34,7 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def prepare(source: Path, output_dir: Path) -> tuple[Path, Path]:
+def prepare(source: Path, output_dir: Path, drop_missing_climate: bool = False) -> tuple[Path, Path]:
     output_dir.mkdir(parents=True, exist_ok=True)
     dataframe = pd.read_csv(source)
     missing = sorted(REQUIRED_COLUMNS.difference(dataframe.columns))
@@ -44,6 +44,10 @@ def prepare(source: Path, output_dir: Path) -> tuple[Path, Path]:
     labelled = dataframe[dataframe["presence_numeric"].isin([0, 1])].copy()
     if labelled.empty:
         raise ValueError("No confirmed presence/absence observations were found.")
+    missing_climate = labelled[TEMPERATURE_FEATURES + PRECIPITATION_FEATURES].isna().any(axis=1)
+    if drop_missing_climate:
+        # ERA5-Land is a land-only product: cells whose centre falls on water have no climate.
+        labelled = labelled[~missing_climate].copy()
     if labelled[TEMPERATURE_FEATURES + PRECIPITATION_FEATURES].isna().any().any():
         raise ValueError("Climate features contain missing values in confirmed observations.")
     if labelled[["latitude", "longitude"]].isna().any().any():
@@ -68,6 +72,7 @@ def prepare(source: Path, output_dir: Path) -> tuple[Path, Path]:
         "source_sha256": sha256(source),
         "source_rows": int(len(dataframe)),
         "prepared_rows": int(len(labelled)),
+        "dropped_missing_climate": int(missing_climate.sum()) if drop_missing_climate else 0,
         "temperature_features": TEMPERATURE_FEATURES,
         "precipitation_features": PRECIPITATION_FEATURES,
         "target_definition": "presence_numeric == 1 and Suitable == 1",
@@ -93,8 +98,13 @@ def main() -> None:
         type=Path,
         default=Path("experiments/classifier/paper_results/input"),
     )
+    parser.add_argument(
+        "--drop-missing-climate",
+        action="store_true",
+        help="Drop labelled cells without climate values (needed for land-only ERA5-Land).",
+    )
     arguments = parser.parse_args()
-    prepared, manifest = prepare(arguments.source, arguments.output_dir)
+    prepared, manifest = prepare(arguments.source, arguments.output_dir, arguments.drop_missing_climate)
     print(f"Prepared data: {prepared}")
     print(f"Manifest: {manifest}")
 

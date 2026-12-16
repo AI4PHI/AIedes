@@ -1,0 +1,46 @@
+{
+  "source_file": "experiments/classifier/data/ecdc_albopictus_era5_land_2020.zip",
+  "source_sha256": "8d8707da20eae63cd101e4bc3488ff296b8ac1c3d93b3961807cd62f1334bb92",
+  "source_rows": 157918,
+  "prepared_rows": 83860,
+  "dropped_missing_climate": 1502,
+  "temperature_features": [
+    "temp_Jan_C",
+    "temp_Feb_C",
+    "temp_Mar_C",
+    "temp_Apr_C",
+    "temp_May_C",
+    "temp_Jun_C",
+    "temp_Jul_C",
+    "temp_Aug_C",
+    "temp_Sep_C",
+    "temp_Oct_C",
+    "temp_Nov_C",
+    "temp_Dec_C"
+  ],
+  "precipitation_features": [
+    "precip_Jan_mm",
+    "precip_Feb_mm",
+    "precip_Mar_mm",
+    "precip_Apr_mm",
+    "precip_May_mm",
+    "precip_Jun_mm",
+    "precip_Jul_mm",
+    "precip_Aug_mm",
+    "precip_Sep_mm",
+    "precip_Oct_mm",
+    "precip_Nov_mm",
+    "precip_Dec_mm"
+  ],
+  "target_definition": "presence_numeric == 1 and Suitable == 1",
+  "target_counts": {
+    "0": 55684,
+    "1": 28176
+  },
+  "n_regions": 669,
+  "n_countries": 36,
+  "coordinate_columns": [
+    "latitude",
+    "longitude"
+  ]
+}

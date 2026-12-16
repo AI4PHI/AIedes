@@ -1,0 +1,14 @@
+{
+  "architecture": "[50,50,50]",
+  "input_set": "temp_tp",
+  "mean_accuracy": 0.9877325117278406,
+  "mean_csi": 0.9642018869324243,
+  "mean_sensitivity": 0.9822101336122981,
+  "mean_specificity": 0.9905268723452583,
+  "n_hidden_layers": 3,
+  "n_parameters": 6401,
+  "outer_test_rows": 16772,
+  "outer_train_rows": 67088,
+  "sd_accuracy": 0.0024033105193461326,
+  "seed": 42
+}

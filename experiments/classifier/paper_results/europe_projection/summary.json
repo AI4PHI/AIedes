@@ -1,0 +1,16 @@
+{
+  "climate_check": {
+    "labelled_cells": 45724,
+    "max_location_offset_deg": 1.0048591735576161e-14,
+    "max_temperature_difference_C": 3.552713678800501e-15,
+    "max_precipitation_difference_mm": 1.8327310726817814e-05
+  },
+  "max_outer_test_probability_difference": 7.881221771310898e-07,
+  "grid_cells": 174688,
+  "presence_cells": 46341,
+  "agreement_with_labels_on_labelled_cells": 0.9943137083369784,
+  "inputs": {
+    "tas": "34e840bb1dd2b3ad5db743a76c8c23632c1ea5b7339bc6b7f42930de33f2ee12",
+    "pr": "af86b5b7db55cda5a0512fd461da78833ae735aecf4b4d7019f3ad83562feb84"
+  }
+}
