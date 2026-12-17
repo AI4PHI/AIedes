@@ -320,8 +320,8 @@ J.~Muñoz~Sabater, {ERA5-Land} hourly data from 1950 to present (2019).
 
 \bibitem{CDC}
 {Centers for Disease Control and Prevention},
-  \href{https://www.cdc.gov/mosquitoes/pdfs/aedeslifecycle-p.pdf}{{Aedes
-  Mosquito Lifecycle}} (2025).
+  \href{https://www.cdc.gov/mosquitoes/pdfs/aedeslifecycle-p.pdf}{{Mosquito
+  Life Cycle: Aedes aegypti and Ae. albopictus}}, accessed 2025 (2022).
 \newline\urlprefix\url{https://www.cdc.gov/mosquitoes/pdfs/aedeslifecycle-p.pdf}
 
 \bibitem{paszke2019pytorch}
