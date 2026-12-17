@@ -72,7 +72,7 @@ The 50 models and their held-out predictions are in `results/autoregressive_jobs
 2. Area of applicability (Meyer & Pebesma, 2021), threshold from the site folds:
    `python -m experiments.counter.area_of_applicability`.
 3. Classifier on every CORDEX cell: `python experiments/classifier/europe_classifier_map.py --cordex-dir DIR`.
-4. Map: `python experiments/counter/img_for_paper/make_masked_map.py` (writes `paper/img/weekly_rates_map_masked.*`).
+4. Map: `python experiments/counter/img_for_paper/make_masked_map.py` (writes `paper/img/weekly_rates_map_masked.png`).
 
 Steps 1-3 need the climate grids; their small outputs are in Git
 (`predictions_2020_autoregressive_all_folds_monthly.nc`, `aoa_2020_monthly.nc`,

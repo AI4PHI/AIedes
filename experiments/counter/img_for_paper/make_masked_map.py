@@ -147,7 +147,6 @@ def plot(rate, inside, presence, path_stem):
                            Patch(facecolor=OUTSIDE, label="Outside the area of applicability")],
                   loc="lower center", ncol=2, frameon=False, fontsize=10)
     figure.savefig(f"{path_stem}.png", dpi=300, bbox_inches="tight")
-    figure.savefig(f"{path_stem}.pdf", bbox_inches="tight", dpi=300)
     plt.close(figure)
 
 
