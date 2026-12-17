@@ -410,7 +410,7 @@ The output of these models is the probability of presence for \textit{Ae. albopi
 To assess geographic transfer, we additionally performed the same comparison while withholding complete NUTS3 regions. Each observation was evaluated only by models trained without data from its NUTS3 region. Across the five held-out regional folds, the selected network had mean accuracy 0.920 $\pm$ 0.007, sensitivity 0.890 $\pm$ 0.048, specificity 0.936 $\pm$ 0.025, and CSI 0.797 $\pm$ 0.020. The corresponding logistic-reference values were 0.888 $\pm$ 0.020, 0.844 $\pm$ 0.035, 0.911 $\pm$ 0.038, and 0.728 $\pm$ 0.036. Absolute performance was lower and more variable than in the random-split evaluation, while the selected neural network maintained its improvement over the logistic reference for all four metrics. The two evaluations answer different questions. In the random split, neighbouring cells with similar climate and the same administrative label can fall in the training and test sets, so its scores are likely close to an upper bound. The NUTS3 split measures transfer to regions not used for training and gives a more conservative estimate (maps in the Supporting Information).
 
 
-\begin{figure}[h]
+\begin{figure}[ht]
     \centering
     \includegraphics[width=0.95\textwidth]{img/comparison_lr_nn.png}
     \caption{Random out-of-fold classification of \textit{Ae. albopictus} presence and absence. Each grid cell was classified using the mean probability from five models that were not trained on that cell. a. Results from the simplest architecture, featuring no hidden layers and equivalent to logistic regression. b. Results from the selected model, featuring three hidden layers with 50 units each. c. Pooled accuracy, sensitivity, specificity and critical success index (CSI) across all held-out predictions.}
@@ -434,7 +434,7 @@ The same ensemble was also applied to the independent ECDC/EFSA VectorNet collec
 
 
 
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
 \includegraphics[width=1\linewidth]{img/most_populated_traps_time_series.pdf}
 \caption{

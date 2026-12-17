@@ -328,9 +328,9 @@ J.~Muñoz~Sabater, {ERA5-Land} hourly data from 1950 to present (2019).
 A.~Paszke, S.~Gross, F.~Massa, A.~Lerer, J.~Bradbury, G.~Chanan, T.~Killeen,
   Z.~Lin, N.~Gimelshein, L.~Antiga, A.~Desmaison, A.~Kopf, E.~Yang, Z.~DeVito,
   M.~Raison, A.~Tejani, S.~Chilamkurthy, B.~Steiner, L.~Fang, J.~Bai,
-  S.~Chintala, Pytorch: An imperative style, high-performance deep learning
+  S.~Chintala, {PyTorch}: An imperative style, high-performance deep learning
   library, in: Advances in Neural Information Processing Systems, Vol.~32,
-  2019.
+  2019, pp. 8024--8035.
 
 \bibitem{github2024aiedes}
 I.~Biazzo, L.~Orfei, I.~Kioutsioukis, L.~Schuh, C.~Gossner, O.~Briet, P.~V.
