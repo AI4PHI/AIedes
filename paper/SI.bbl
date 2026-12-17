@@ -183,23 +183,23 @@
       \verb 10.2807/1560-7917.ES.2023.28.26.2200666
       \endverb
     \endentry
-    \entry{biazzo2026_datasets}{unpublished}{}{}
+    \entry{biazzo2026_datasets}{article}{}{}
       \name{author}{5}{}{%
         {{hash=f0712893307f0826e7952d8f6a92fc97}{%
            family={Biazzo},
            familyi={B\bibinitperiod},
            given={Indaco},
            giveni={I\bibinitperiod}}}%
-        {{hash=bd91a87a497c2d7e14293ebb1dc5eba6}{%
-           family={Consoli},
-           familyi={C\bibinitperiod},
-           given={Sergio},
-           giveni={S\bibinitperiod}}}%
         {{hash=69bcae0bedd3d918567c7b03839f96f7}{%
            family={Orfei},
            familyi={O\bibinitperiod},
            given={Lia},
            giveni={L\bibinitperiod}}}%
+        {{hash=bd91a87a497c2d7e14293ebb1dc5eba6}{%
+           family={Consoli},
+           familyi={C\bibinitperiod},
+           given={Sergio},
+           giveni={S\bibinitperiod}}}%
         {{hash=42ba2ee8d0a0abb6756ea9818fdf43af}{%
            family={Schuh},
            familyi={S\bibinitperiod},
@@ -212,20 +212,23 @@
            giveni={P\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
       }
       \strng{namehash}{623c7494c8fdc3b9a318ec95d6b5e2ac}
-      \strng{fullhash}{5a44b635597f678d6a486dba5371da40}
-      \strng{fullhashraw}{5a44b635597f678d6a486dba5371da40}
+      \strng{fullhash}{daf08ff1233e8713e19789dbf46b7a6e}
+      \strng{fullhashraw}{daf08ff1233e8713e19789dbf46b7a6e}
       \strng{bibnamehash}{623c7494c8fdc3b9a318ec95d6b5e2ac}
       \strng{authorbibnamehash}{623c7494c8fdc3b9a318ec95d6b5e2ac}
       \strng{authornamehash}{623c7494c8fdc3b9a318ec95d6b5e2ac}
-      \strng{authorfullhash}{5a44b635597f678d6a486dba5371da40}
-      \strng{authorfullhashraw}{5a44b635597f678d6a486dba5371da40}
+      \strng{authorfullhash}{daf08ff1233e8713e19789dbf46b7a6e}
+      \strng{authorfullhashraw}{daf08ff1233e8713e19789dbf46b7a6e}
       \field{sortinit}{2}
       \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
       \field{labelnamesource}{author}
       \field{labeltitlesource}{title}
-      \field{note}{Submitted to \textit{Scientific Data}}
+      \field{journaltitle}{Scientific Data}
       \field{title}{Harmonised climate and {\textit{Aedes albopictus}} arboviral vector mosquito surveillance datasets for the {European} continent}
       \field{year}{2026}
+      \verb{doi}
+      \verb 10.1038/s41597-026-08307-8
+      \endverb
     \endentry
     \entry{zardini2024}{article}{}{}
       \true{moreauthor}
@@ -356,6 +359,42 @@
       \endverb
       \verb{url}
       \verb https://worldclim.org/data/index.html
+      \endverb
+    \endentry
+    \entry{meyer2021aoa}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=ea4cf49f7927ab044e101d44246fab4a}{%
+           family={Meyer},
+           familyi={M\bibinitperiod},
+           given={Hanna},
+           giveni={H\bibinitperiod}}}%
+        {{hash=422fc79d05d5bcdcc598a0a7c6f95159}{%
+           family={Pebesma},
+           familyi={P\bibinitperiod},
+           given={Edzer},
+           giveni={E\bibinitperiod}}}%
+      }
+      \strng{namehash}{dbfa773ecb2660312369deb02ee338bd}
+      \strng{fullhash}{dbfa773ecb2660312369deb02ee338bd}
+      \strng{fullhashraw}{dbfa773ecb2660312369deb02ee338bd}
+      \strng{bibnamehash}{dbfa773ecb2660312369deb02ee338bd}
+      \strng{authorbibnamehash}{dbfa773ecb2660312369deb02ee338bd}
+      \strng{authornamehash}{dbfa773ecb2660312369deb02ee338bd}
+      \strng{authorfullhash}{dbfa773ecb2660312369deb02ee338bd}
+      \strng{authorfullhashraw}{dbfa773ecb2660312369deb02ee338bd}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Methods in Ecology and Evolution}
+      \field{number}{9}
+      \field{title}{Predicting into unknown space? {E}stimating the area of applicability of spatial prediction models}
+      \field{volume}{12}
+      \field{year}{2021}
+      \field{pages}{1620\bibrangedash 1633}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1111/2041-210X.13650
       \endverb
     \endentry
   \enddatalist

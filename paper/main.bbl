@@ -47,9 +47,9 @@ G.~Rezza, L.~Nicoletti, R.~Angelini, R.~Romi, A.~C. Finarelli, M.~Panning,
   temperate region, Lancet 370~(9602) (2007) 1840--1846.
 
 \bibitem{Cattaneo2023}
-P.~e.~a. Cattaneo, Transmission of autochthonous aedes-borne arboviruses and
-  related public health challenges in europe 2007–2023: a systematic review
-  and secondary analysis, The Lancet Regional Health – Europe 51 (2023)
+P.~Cattaneo, et~al., Transmission of autochthonous {A}edes-borne arboviruses
+  and related public health challenges in {E}urope 2007--2023: a systematic
+  review and secondary analysis, The Lancet Regional Health -- Europe 51 (2025)
   101231.
 \newblock \href {https://doi.org/10.1016/j.lanepe.2025.101231}
   {\path{doi:10.1016/j.lanepe.2025.101231}}.
@@ -80,7 +80,7 @@ R.~Li, L.~Xu, O.~N. Bj{\o}rnstad, K.~Liu, T.~Song, A.~Chen, B.~Xu, Q.~Liu,
 A.~Tran, M.~Mangeas, M.~Demarchi, E.~Roux, P.~Degenne, M.~Haramboure,
   G.~Le~Goff, D.~Damiens, L.-C. Gouagna, V.~Herbreteau, et~al., Complementarity
   of empirical and process-based approaches to modelling mosquito population
-  dynamics with aedes albopictus as an example—application to the development
+  dynamics with aedes albopictus as an example---application to the development
   of an operational mapping tool of vector populations, PloS one 15~(1) (2020)
   e0227407.
 
@@ -246,9 +246,11 @@ G.~R.~W. Wint, T.~Balenghien, E.~Berriatua, M.~Braks, C.~Marsboom, J.~Medlock,
   {\path{doi:10.2807/1560-7917.ES.2023.28.26.2200666}}.
 
 \bibitem{biazzo2026_datasets}
-I.~Biazzo, S.~Consoli, L.~Orfei, L.~Schuh, P.~V. Markov, Harmonised climate and
+I.~Biazzo, L.~Orfei, S.~Consoli, L.~Schuh, P.~V. Markov, Harmonised climate and
   {\textit{aedes albopictus}} arboviral vector mosquito surveillance datasets
-  for the {European} continent, submitted to \textit{Scientific Data} (2026).
+  for the {European} continent, Scientific Data (2026).
+\newblock \href {https://doi.org/10.1038/s41597-026-08307-8}
+  {\path{doi:10.1038/s41597-026-08307-8}}.
 
 \bibitem{ecdc2024a}
 {ECDC}, Aedes albopictus factsheet, available at:
@@ -317,7 +319,7 @@ J.~Muñoz~Sabater, {ERA5-Land} hourly data from 1950 to present (2019).
   {\path{doi:10.24381/cds.e2161bac}}.
 
 \bibitem{CDC}
-C.~for Disease~Control, Prevention,
+{Centers for Disease Control and Prevention},
   \href{https://www.cdc.gov/mosquitoes/pdfs/aedeslifecycle-p.pdf}{{Aedes
   Mosquito Lifecycle}} (2025).
 \newline\urlprefix\url{https://www.cdc.gov/mosquitoes/pdfs/aedeslifecycle-p.pdf}
@@ -331,7 +333,8 @@ A.~Paszke, S.~Gross, F.~Massa, A.~Lerer, J.~Bradbury, G.~Chanan, T.~Killeen,
   2019.
 
 \bibitem{github2024aiedes}
-Authors, Aiedes: Neural network models for predicting mosquito presence and
+I.~Biazzo, L.~Orfei, I.~Kioutsioukis, L.~Schuh, C.~Gossner, O.~Briet, P.~V.
+  Markov, Aiedes: Neural network models for predicting mosquito presence and
   abundance, \url{https://github.com/AI4PHI/AIedes} (2026).
 
 \bibitem{bishop2006pattern}
@@ -346,6 +349,13 @@ D.~P. Kingma, J.~Ba, \href{https://arxiv.org/abs/1412.6980}{Adam: A method for
 N.~Srivastava, G.~Hinton, A.~Krizhevsky, I.~Sutskever, R.~Salakhutdinov,
   Dropout: A simple way to prevent neural networks from overfitting, Journal of
   Machine Learning Research 15~(56) (2014) 1929--1958.
+
+\bibitem{meyer2021aoa}
+H.~Meyer, E.~Pebesma, Predicting into unknown space? {E}stimating the area of
+  applicability of spatial prediction models, Methods in Ecology and Evolution
+  12~(9) (2021) 1620--1633.
+\newblock \href {https://doi.org/10.1111/2041-210X.13650}
+  {\path{doi:10.1111/2041-210X.13650}}.
 
 \bibitem{biazzo2026_datasets_doi}
 I.~Biazzo, L.~Orfei, L.~Schuh, S.~Consoli, N.~I. Stilianakis, P.~V. Markov,

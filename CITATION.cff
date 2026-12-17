@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "AIedes: Neural Network Models for Predicting Mosquito Presence and Abundance"
+authors:
+  - family-names: Biazzo
+    given-names: Indaco
+  - family-names: Orfei
+    given-names: Lia
+  - family-names: Kioutsioukis
+    given-names: Ioannis
+  - family-names: Schuh
+    given-names: Lea
+  - family-names: Gossner
+    given-names: Céline
+  - family-names: Briet
+    given-names: Olivier
+  - family-names: Markov
+    given-names: Peter V.
+repository-code: "https://github.com/AI4PHI/AIedes"
+license: MIT
+keywords:
+  - Aedes albopictus
+  - neural networks
+  - species distribution
+  - mosquito surveillance
+  - Europe
+references:
+  - type: article
+    title: "Harmonised climate and Aedes albopictus arboviral vector mosquito surveillance datasets for the European continent"
+    authors:
+      - family-names: Biazzo
+        given-names: Indaco
+      - family-names: Orfei
+        given-names: Lia
+      - family-names: Consoli
+        given-names: Sergio
+      - family-names: Schuh
+        given-names: Lea
+      - family-names: Markov
+        given-names: Peter V.
+    journal: "Scientific Data"
+    year: 2026
+    doi: 10.1038/s41597-026-08307-8

@@ -66,16 +66,16 @@ Specifically, any grid cell classified as ``present'' after downscaling was reas
 
 A grid cell was retained as suitable only if both precipitation and temperature criteria were met. This filtering step ensured internal consistency between the observed distribution and the climatic envelope of \emph{Ae. albopictus}, thereby reducing the impact of administrative-level downscaling artefacts before model training.
 
-\section{Geographic-transfer sensitivity analysis}
+\section{Geographic-transfer evaluation}
 \label{sec:si_spatial}
 
 \subsection{Motivation and NUTS3-level data splitting}
 
-The principal evaluation in this study measures predictive performance across the European domain represented by the available surveillance and climate data. A random division of grid cells addresses this objective because the model is intended to use information distributed across this observed domain. Nearby grid cells may share climatic and spatial characteristics, and this similarity is part of the interpolation setting addressed by the model.
+The random-split evaluation of the main text measures predictive performance across the European domain represented by the available surveillance and climate data. A random division of grid cells addresses this objective because the model is intended to use information distributed across this observed domain. Nearby grid cells may share climatic and spatial characteristics, and this similarity is part of the interpolation setting addressed by the model.
 
-As an additional sensitivity analysis, we examined geographic transfer by separating the data at the level of complete NUTS3 regions. All grid cells belonging to the same NUTS3 region were assigned to the same fold, and five-fold stratified grouped cross-validation was used to obtain predictions for every observation. Consequently, each region was evaluated using models trained without observations from that region.
+As a second evaluation, we examined geographic transfer by separating the data at the level of complete NUTS3 regions. All grid cells belonging to the same NUTS3 region were assigned to the same fold, and five-fold stratified grouped cross-validation was used to obtain predictions for every observation. Consequently, each region was evaluated using models trained without observations from that region.
 
-This analysis addresses a different and more demanding prediction setting: transfer to geographic regions excluded from training. It is presented as a stress test of regional generalization rather than as a replacement for the principal evaluation. Because NUTS3 regions are administrative rather than climatic units, a withheld region may still share climatic conditions with regions represented during training. The analysis therefore evaluates geographic transfer rather than extrapolation to entirely unseen climatic conditions.
+This analysis addresses a different and more demanding prediction setting: transfer to geographic regions excluded from training. Because NUTS3 regions are administrative rather than climatic units, a withheld region may still share climatic conditions with regions represented during training. The analysis therefore evaluates geographic transfer rather than extrapolation to entirely unseen climatic conditions.
 
 \subsection{Performance comparison across splitting strategies}
 
@@ -101,8 +101,35 @@ The regional separation produces more false-positive and false-negative classifi
 
 \subsection{Summary}
 
-This sensitivity analysis shows that the random split and the NUTS3 split answer different questions. The random split measures interpolation within the geographic and climatic domain represented in the data, whereas the NUTS3 split measures transfer to administrative regions excluded from training. The lower and more variable NUTS3 metrics indicate that geographic transfer is more challenging than in-domain interpolation. At the same time, the improvement of the selected neural network over the logistic reference is preserved under regional separation.
+This evaluation shows that the random split and the NUTS3 split answer different questions. The random split measures interpolation within the geographic and climatic domain represented in the data, whereas the NUTS3 split measures transfer to administrative regions excluded from training. The lower and more variable NUTS3 metrics indicate that geographic transfer is more challenging than in-domain interpolation. At the same time, the improvement of the selected neural network over the logistic reference is preserved under regional separation.
 
+
+\section{Cells affected by the climatic suitability mask}
+\label{sec:si_masked}
+
+The climatic suitability mask (Section~1) reassigned 4,668 inherited presence labels to absence. These labels are a deterministic function of the climate predictors, so they may be easy for the Classifier to recover. Table~\ref{tab:si_masked} gives the Classifier metrics on all 45,724 cells and on the 41,056 cells not affected by the mask, using the same out-of-fold predictions as the main text; no model was retrained. The Classifier predicts 99.9\% (random split) and 99.4\% (NUTS3 split) of the masked cells as absent, and excluding them changes the scores little.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Classifier performance on all grid cells and on the cells not affected by the climatic suitability mask (that is, excluding the 4,668 cells whose inherited presence label was reassigned to absence). Predictions are the same out-of-fold predictions used in the main text; no model was retrained. Values are pooled over all cells, so the NUTS3 values differ slightly from the fold means given in the main text. Sensitivity is unchanged because the masked cells are all absences.}
+\label{tab:si_masked}
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Evaluation & Model & Cells & Accuracy & Sensitivity & Specificity & CSI \\
+\midrule
+Random split & \textit{\textbf{AI}edes} & all (45,724) & 0.991 & 0.988 & 0.992 & 0.974 \\
+ & & unaffected (41,056) & 0.990 & 0.988 & 0.991 & 0.974 \\
+ & Logistic & all & 0.895 & 0.853 & 0.918 & 0.743 \\
+ & & unaffected & 0.891 & 0.853 & 0.915 & 0.754 \\
+\addlinespace
+NUTS3 split & \textit{\textbf{AI}edes} & all & 0.920 & 0.890 & 0.936 & 0.797 \\
+ & & unaffected & 0.911 & 0.890 & 0.925 & 0.798 \\
+ & Logistic & all & 0.887 & 0.844 & 0.911 & 0.726 \\
+ & & unaffected & 0.881 & 0.844 & 0.905 & 0.737 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Comparison with WorldClim-Based Distribution Modelling}
 
@@ -122,6 +149,28 @@ Figure~\ref{fig:map_comparison_SI} compares our predicted distribution of \emph{
 \end{figure}
 
 
+
+\section{Classifier with ERA5-Land climate}
+\label{sec:si_era5}
+
+To check the effect of the climate dataset, we repeated the whole Classifier analysis with the observation-based ERA5-Land 2011--2020 monthly climatology (12 monthly means of 2-m temperature and total precipitation), the climate dataset used for the Counter, instead of the CORDEX simulation. The labels were built with the same procedure on the ERA5-Land grid ($0.1^\circ$); after dropping 1,502 labelled points without an ERA5-Land land value, this gives 83,860 labelled grid points from 669 NUTS3 regions. Data preparation, configuration search, random and NUTS3-blocked evaluation and all settings were the same as for CORDEX. The same configuration was selected (three hidden layers of 50 units; temperature and precipitation inputs), and the scores are very similar (Table~\ref{tab:si_era5}).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Classifier accuracy / CSI with CORDEX and with ERA5-Land climate inputs. Held-out test: the untouched 20\% partition, five-model ensemble. Random split and NUTS3 split: out-of-fold predictions, pooled over all cells (45,724 CORDEX cells; 83,860 ERA5-Land grid points).}
+\label{tab:si_era5}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Evaluation & CORDEX & ERA5-Land \\
+\midrule
+Held-out test (20\%) & 0.990 / 0.973 & 0.994 / 0.983 \\
+Random split, out-of-fold & 0.991 / 0.974 & 0.994 / 0.982 \\
+NUTS3 split & 0.920 / 0.797 & 0.920 / 0.788 \\
+Logistic reference, NUTS3 split & 0.887 / 0.726 & 0.886 / 0.714 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Evaluation of Abundance Predictions}
 
@@ -241,6 +290,132 @@ $[64,32]$  & 0.535 & 0.663 & 27.25 & 0.919 \\
 \end{table}
 
 
+\section{Counter validation by target: nested selection and site folds}
+\label{sec:si_validation}
+
+\subsection{Site groups and site folds}
+
+Traps were joined into site groups when they share a \texttt{locationID} or the same $0.1^\circ$ ERA5-Land cell, also through other traps. The 387 traps, at 75 \texttt{locationID}s and 72 ERA5-Land cells, form 65 site groups; 21 of them recorded eggs. The groups were divided into five site folds with the same balanced procedure and random seed used for the trap folds, so that no site group is split across folds. Each site fold has 13 site groups, 1,021--1,034 of the 5,129 observations and 4--5 groups with eggs.
+
+\subsection{Nested selection}
+
+For each test fold, the configuration was chosen again without using that fold. Every configuration of the sensitivity screen was trained once for each pair of folds, on the other three folds (10 fits per configuration); the fit without folds $F$ and $G$ was scored on $G$ when $F$ was the test fold, and on $F$ when $G$ was the test fold. Scores were averaged over the four validation folds of each test fold. The selection rules were fixed before the results were seen and follow the main analysis as closely as possible, with one fit per configuration: the loss function was the one with the highest validation log-$R^2$ among the best-$R^2$ configuration of each loss; the observed-history model was the configuration with that loss and the highest validation $R^2$; the climate-only model was chosen in the same way among the configurations without previous egg-laying rates; for the dedicated autoregressive model, $[64]$ and $[64,32]$ were compared by validation $R^2$, with the inputs and dropout of the main text. The chosen configuration was then trained on the four non-test folds with five seeds, and the mean of the five models was scored once on the test fold. All fits used the settings of the main analysis (3,000 epochs, no early stopping), and scaling statistics were estimated on the training traps of each fit.
+
+The same procedure was applied to the trap folds and to the site folds. The configurations of the main text (``paper'') were also trained on the site folds with five seeds, so that the effect of holding out whole sites can be separated from the effect of selection. All scores are computed on the 5,036 observations of the prediction-mode comparison in the main text. The 95\% intervals come from 1,000 bootstrap samples of whole site groups.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Counter performance by validation target, with 95\% site-bootstrap intervals for $R^2$, log-$R^2$ and accuracy. Paper: the configurations of the main text. Nested: configuration chosen again for each test fold without using it. Log-$R^2$ uses the $\log(1+x)$ transformation; accuracy is the zero versus non-zero agreement.}
+\label{tab:si_validation_metrics}
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+Folds & Selection & Model & $R^2$ & log-$R^2$ & RMSE & Accuracy \\
+\midrule
+Trap & paper & Observed history & 0.565 [0.303, 0.646] & 0.678 [0.536, 0.763] & 26.36 & 0.921 [0.879, 0.958] \\
+Trap & paper & Dedicated autoregressive & 0.535 [0.233, 0.610] & 0.663 [0.504, 0.760] & 27.25 & 0.919 [0.876, 0.957] \\
+Trap & paper & Climate only & 0.519 [0.248, 0.584] & 0.664 [0.503, 0.758] & 27.72 & 0.921 [0.880, 0.958] \\
+\addlinespace
+Trap & nested & Observed history & 0.550 [0.275, 0.629] & 0.683 [0.541, 0.767] & 26.80 & 0.920 [0.878, 0.958] \\
+Trap & nested & Dedicated autoregressive & 0.523 [0.229, 0.597] & 0.666 [0.508, 0.760] & 27.59 & 0.919 [0.876, 0.958] \\
+Trap & nested & Climate only & 0.515 [0.257, 0.574] & 0.662 [0.504, 0.762] & 27.83 & 0.916 [0.872, 0.955] \\
+\addlinespace
+Site & paper & Observed history & 0.322 [0.197, 0.390] & 0.463 [0.251, 0.568] & 32.93 & 0.870 [0.809, 0.920] \\
+Site & paper & Dedicated autoregressive & 0.183 [0.077, 0.403] & 0.390 [0.161, 0.534] & 36.14 & 0.862 [0.788, 0.921] \\
+Site & paper & Climate only & 0.249 [0.155, 0.432] & 0.482 [0.282, 0.593] & 34.65 & 0.869 [0.801, 0.924] \\
+\addlinespace
+Site & nested & Observed history & 0.276 [0.231, 0.352] & 0.578 [0.418, 0.664] & 34.02 & 0.890 [0.835, 0.937] \\
+Site & nested & Dedicated autoregressive & 0.188 [0.068, 0.402] & 0.375 [0.149, 0.523] & 36.01 & 0.864 [0.795, 0.920] \\
+Site & nested & Climate only & 0.244 [0.142, 0.440] & 0.408 [0.113, 0.562] & 34.75 & 0.869 [0.808, 0.922] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:si_validation_selected} lists the configuration chosen in each test fold. On the trap folds the paper configuration, or a close variant, is chosen in most folds, and the observed-history model is chosen with daily climate inputs in all five folds; on the site folds, it is chosen with weekly-averaged climate inputs in all five folds.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Configurations chosen by nested selection in each test fold. Inputs use the notation of the main text; WMSLE, weighted mean squared logarithmic error; ZINB, zero-inflated-negative-binomial-inspired loss. Paper: the chosen configuration is the one used in the main text.}
+\label{tab:si_validation_selected}
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllllcll@{}}
+\toprule
+Folds & Test fold & Model & Inputs & Network & Dropout & Loss & Paper \\
+\midrule
+Trap & 1 & Observed history & $(T,P,D)_{90d}$, $(E,I)_{1w,2w}$ & [64] & 0.2 & WMSLE & yes \\
+Trap & 1 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64, 32] & 0.2 & WMSLE & yes \\
+Trap & 1 & Climate only & $(T,P)_{9w}$ & [64, 32] & 0.0 & WMSLE & no \\
+Trap & 2 & Observed history & $(T,P,D)_{90d}$, $(E,I)_{1w,2w}$ & [64] & 0.2 & WMSLE & yes \\
+Trap & 2 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64] & 0.2 & WMSLE & no \\
+Trap & 2 & Climate only & $(T,P)_{9w}$ & [64, 32] & 0.0 & WMSLE & no \\
+Trap & 3 & Observed history & $(T,P,D)_{90d}$, $(E,I)_{1w,2w}$ & [32, 16] & 0.2 & WMSLE & no \\
+Trap & 3 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64, 32] & 0.2 & WMSLE & yes \\
+Trap & 3 & Climate only & $(T,P,D)_{13w}$ & [64, 32] & 0.4 & WMSLE & no \\
+Trap & 4 & Observed history & $(T,P)_{90d}$, $(E,I)_{1w,2w}$ & [32, 16] & 0.2 & WMSLE & no \\
+Trap & 4 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64] & 0.2 & WMSLE & no \\
+Trap & 4 & Climate only & $(T,P)_{13w}$ & [64, 32] & 0.0 & WMSLE & no \\
+Trap & 5 & Observed history & $(T,P,D)_{90d}$, $(E,I)_{1w,2w}$ & [64] & 0.2 & WMSLE & yes \\
+Trap & 5 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64, 32] & 0.2 & WMSLE & yes \\
+Trap & 5 & Climate only & $(T,P)_{13w}$ & [64, 32] & 0.2 & WMSLE & no \\
+\midrule
+Site & 1 & Observed history & $(T,P)_{13w}$, $(E,I)_{1w,2w}$ & [64, 32] & 0.4 & ZINB & no \\
+Site & 1 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64] & 0.2 & WMSLE & no \\
+Site & 1 & Climate only & $(T,P)_{13w}$ & [64, 32] & 0.0 & ZINB & no \\
+Site & 2 & Observed history & $(T,P)_{13w}$, $(E,I)_{1w,2w}$ & [32] & 0.4 & WMSLE & no \\
+Site & 2 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64] & 0.2 & WMSLE & no \\
+Site & 2 & Climate only & $(T,P,D)_{9w}$ & [64, 32] & 0.0 & WMSLE & no \\
+Site & 3 & Observed history & $(T,P,D)_{5w}$, $(E,I)_{1w,2w}$ & [64, 32] & 0.2 & WMSLE & no \\
+Site & 3 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64] & 0.2 & WMSLE & no \\
+Site & 3 & Climate only & $(T,P,D)_{13w}$ & [64, 32] & 0.0 & WMSLE & yes \\
+Site & 4 & Observed history & $(T,P,D)_{13w}$, $(E,I)_{1w,2w}$ & [64, 32] & 0.2 & WMSLE & no \\
+Site & 4 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64, 32] & 0.2 & WMSLE & yes \\
+Site & 4 & Climate only & $(T,P)_{9w}$ & [64, 32] & 0.0 & WMSLE & no \\
+Site & 5 & Observed history & $(T,P,D)_{13w}$, $(E,I)_{1w,2w}$ & [32, 16] & 0.4 & ZINB & no \\
+Site & 5 & Dedicated autoregressive & $(T,P,D)_{90d}$, $E_{1w,2w}$ & [64, 32] & 0.2 & WMSLE & yes \\
+Site & 5 & Climate only & $(T,P,D)_{13w}$ & [64] & 0.0 & ZINB & no \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Dedicated autoregressive versus climate-only model}
+
+Table~\ref{tab:si_validation_differences} gives the differences between the dedicated autoregressive and the climate-only models, both with the configurations of the main text. For new traps, the autoregressive model has a slightly higher $R^2$ and a slightly lower RMSE, while log-$R^2$ and accuracy are almost the same; all 95\% intervals include zero, and $R^2$ is higher in four of the five folds. For new sites, the climate-only model has a higher $R^2$ and log-$R^2$ and a lower RMSE.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\caption{Dedicated autoregressive minus climate-only model, configurations of the main text, on the 5,036 observations of the prediction-mode comparison. ``All'': pooled over the five folds, with 95\% site-bootstrap intervals; then each fold.}
+\label{tab:si_validation_differences}
+{\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Folds & Scope & $\Delta R^2$ & $\Delta$log-$R^2$ & $\Delta$RMSE & $\Delta$Accuracy \\
+\midrule
+Trap & all & +0.016 [-0.024, +0.032] & 0.000 [-0.012, +0.009] & -0.47 [-1.37, +0.39] & -0.002 [-0.006, +0.001] \\
+ & fold 1 & -0.079 & -0.006 & +1.94 & -0.004 \\
+ & fold 2 & +0.029 & +0.006 & -0.89 & +0.007 \\
+ & fold 3 & +0.021 & +0.005 & -0.45 & -0.011 \\
+ & fold 4 & +0.038 & -0.003 & -1.34 & -0.002 \\
+ & fold 5 & +0.043 & -0.004 & -1.41 & -0.001 \\
+\midrule
+Site & all & -0.066 [-0.088, -0.020] & -0.091 [-0.166, -0.020] & +1.49 [+0.34, +2.64] & -0.007 [-0.021, +0.006] \\
+ & fold 1 & -0.002 & -0.007 & +0.03 & -0.001 \\
+ & fold 2 & -0.050 & -0.109 & +1.04 & -0.014 \\
+ & fold 3 & -0.096 & -0.132 & +3.33 & -0.007 \\
+ & fold 4 & -0.026 & -0.047 & +0.64 & +0.000 \\
+ & fold 5 & -0.041 & -0.164 & +0.49 & -0.013 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Area of applicability of the Counter map}
+\label{sec:si_aoa}
+
+Following \cite{meyer2021aoa}, we compared the climate of each map cell and date with the climate of the training observations. The comparison uses the 90-day histories of temperature, dew point and precipitation as 13 weekly means each, standardised with the training mean and standard deviation and given equal weight. The previous egg-laying rates are not included, because in the map they are produced by the model. The dissimilarity index of a cell is its distance to the nearest training observation divided by the mean distance between training observations. The threshold is the largest dissimilarity index of the training observations to the observations of the other site folds (Section~\ref{sec:si_validation}), after removing outliers (values above the upper quartile plus 1.5 times the interquartile range). A cell is masked in Figure~7 of the main text when it is outside this threshold on at least half of the assessed dates of the month (one date per week).
+
+\clearpage
 \printbibliography
 
 \end{document}
